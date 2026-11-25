@@ -12,7 +12,11 @@ function addCommandCallback(command, params, persistCallback) {
         return new Promise(function(resolve, reject) {
             // declare a temporary function
             window[tempFunctionName] = function(data) {
-                resolve(data);
+                if (typeof data?.error === 'string') {
+                    reject(data.error);
+                } else {
+                    resolve(data);
+                }
                 delete window[tempFunctionName];
             }
             // execute command
@@ -105,17 +109,23 @@ median.share = {
     sharePage: function (params){
         addCommand("median://share/sharePage", params);
     },
-    downloadFile: function (params){
-        addCommand("median://share/downloadFile", params);
+    downloadFile: function (params) {
+        return addCommandCallback("median://share/downloadFile", params);
     },
     downloadImage: function (params){
-        addCommand("median://share/downloadImage", params);
+        return addCommandCallback("median://share/downloadImage", params);
     }
 };
 
 median.open = {
     appSettings: function (){
         addCommand("median://open/app-settings");
+    }
+};
+
+median.permissions = {
+    status: function (permissions) {
+        return addCommandCallback("median://permissions/status", { permissions });
     }
 };
 
@@ -152,6 +162,15 @@ median.webconsolelogs = {
 median.config = {
     set: function(params){
         addCommand("median://config/set", params);
+    }
+};
+
+median.contextMenu = {
+    setEnabled: function(enabled){
+        addCommand("median://contextMenu/setEnabled", { enabled });
+    },
+    setLinkActions: function(actions){
+        addCommand("median://contextMenu/setLinkActions", { actions });
     }
 };
 
@@ -204,9 +223,17 @@ median.screen = {
         }
         addCommand("median://screen/setBrightness", params);
     },
+    setColorScheme: function(mode) {
+        addCommand("median://screen/setColorScheme", { mode });
+    },
+    resetColorScheme: function() {
+        addCommand("median://screen/resetColorScheme");
+    },
     setMode: function(params) {
-        if (params.mode) {
-            addCommand("median://screen/setMode", params);
+        if (params && params.mode === "default") {
+            addCommand("median://screen/resetColorScheme");
+        } else {
+            addCommand("median://screen/setColorScheme", params);
         }
     },
     keepScreenOn: function(params){

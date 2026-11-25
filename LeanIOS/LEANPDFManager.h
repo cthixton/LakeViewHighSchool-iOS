@@ -13,5 +13,7 @@
 
 @interface LEANPDFManager : NSObject
 + (LEANPDFManager * _Nonnull)shared;
-- (void)openPDF:(NSURL * _Nullable)url wvc:(LEANWebViewController * _Nonnull)wvc;
+- (BOOL)shouldHandleType:(NSString * _Nullable)type;
+- (BOOL)shouldHandleResponse:(NSURLResponse * _Nullable)response;
+- (void)openPDF:(NSURL * _Nullable)url wvc:(UIViewController * _Nonnull)wvc;
 @end

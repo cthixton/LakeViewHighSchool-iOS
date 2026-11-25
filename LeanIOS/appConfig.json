@@ -25,6 +25,8 @@
     "injectMedianJS": true,
     "androidForceUserAgent": "",
     "iosForceUserAgent": "",
+    "keepScreenOn": null,
+    "forceSessionCookieExpiry": 0,
     "iosCustomHeaders": {},
     "androidCustomHeaders": {},
     "version": 2
@@ -497,20 +499,12 @@
       "enabled": false,
       "numWindows": 5,
       "autoClose": false
-    }
+    },
+    "swipeGestures": null
   },
   "styling": {
-    "iosLaunchScreen": {
-      "backgroundColor": "#FFFFFF",
-      "backgroundColorDark": "#0E0D08",
-      "backgroundImage": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648977685_y66kg62puhqme_FFFFFF_1_2x2.png",
-      "backgroundImageDark": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648977705_t8uz285cp59am_0E0D08_1_2x2.png",
-      "centerImage": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/app_icon_ios_1713648970432.png",
-      "centerImageDark": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/app_icon_ios_1713648970432.png"
-    },
     "transitionInteractiveDelayMax": 0.2,
     "menuAnimationDuration": 0.15,
-    "androidShowSplash": true,
     "disableAnimations": false,
     "hideWebviewAlpha": 0.5,
     "iosDarkMode": "auto",
@@ -574,23 +568,7 @@
     "androidSwipeNavigationBackgroundColorDark": "#333333",
     "androidSwipeNavigationActiveColorDark": "#FFFFFF",
     "androidSwipeNavigationInactiveColorDark": "#666666",
-    "androidSplashBackgroundColor": "#FFFFFF",
-    "androidSplashBackgroundColorDark": "#1A100B",
     "androidWebviewTextZoom": null,
-    "androidLaunchImages": {
-      "mdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648977961_zncxjvhdn4g9r_180x180.png",
-      "hdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648977974_ryaqx2zqeprjp_270x270.png",
-      "xhdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648977988_8vbact4hq3v06_360x360.png",
-      "xxhdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648978011_w68w1jku8d5wu_540x540.png",
-      "xxxhdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648978045_0qk22vhg1mkxy_720x720.png"
-    },
-    "androidLaunchImagesDark": {
-      "mdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648978072_3085kdxxa6d30_180x180.png",
-      "hdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648978085_cbd0a7huaezm2_270x270.png",
-      "xhdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648978104_ur8pkv0hw81wp_360x360.png",
-      "xxhdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648978147_x8vctrn0da1cm_540x540.png",
-      "xxxhdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648978168_3er8hrrg7wtqy_720x720.png"
-    },
     "iosIcon": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/app_icon_ios_1713648970432.png",
     "customIcons": {},
     "iosStatusBarStyle": "auto",
@@ -606,7 +584,55 @@
     "navigationTitleImageLocationDark": "assets/defaults/app-icon-placeholder.png",
     "androidHeaderImage": "assets/defaults/app-icon-placeholder.png",
     "androidHeaderImageDark": "assets/defaults/app-icon-placeholder.png",
-    "iosHeaderImageDark": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/app_icon_ios_1713648970432.png"
+    "iosHeaderImageDark": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/app_icon_ios_1713648970432.png",
+    "splashScreen": {
+      "ios": {
+        "backgroundColor": "#FFFFFF",
+        "backgroundColorDark": "#0E0D08",
+        "backgroundImage": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648977685_y66kg62puhqme_FFFFFF_1_2x2.png",
+        "backgroundImageDark": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648977705_t8uz285cp59am_0E0D08_1_2x2.png",
+        "centerImage": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/app_icon_ios_1713648970432.png",
+        "centerImageDark": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/app_icon_ios_1713648970432.png",
+        "animationLoop": "once",
+        "animation": null,
+        "animationDark": null,
+        "animationFrame": null,
+        "animationFrameDark": null,
+        "animated": false
+      },
+      "android": {
+        "launchImages": {
+          "mdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648977961_zncxjvhdn4g9r_180x180.png",
+          "hdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648977974_ryaqx2zqeprjp_270x270.png",
+          "xhdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648977988_8vbact4hq3v06_360x360.png",
+          "xxhdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648978011_w68w1jku8d5wu_540x540.png",
+          "xxxhdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648978045_0qk22vhg1mkxy_720x720.png"
+        },
+        "launchImagesDark": {
+          "mdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648978072_3085kdxxa6d30_180x180.png",
+          "hdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648978085_cbd0a7huaezm2_270x270.png",
+          "xhdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648978104_ur8pkv0hw81wp_360x360.png",
+          "xxhdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648978147_x8vctrn0da1cm_540x540.png",
+          "xxxhdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648978168_3er8hrrg7wtqy_720x720.png"
+        },
+        "backgroundColor": "#FFFFFF",
+        "backgroundColorDark": "#1A100B",
+        "showSplash": true,
+        "animationLoop": "once",
+        "animation": null,
+        "animationDark": null,
+        "animationFrame": null,
+        "animationFrameDark": null,
+        "animated": false
+      }
+    },
+    "androidSystemNavBarColor": "#FFFFFF",
+    "androidSystemNavBarColorDark": "#000000",
+    "forceViewportWidth": null,
+    "pinchToZoom": null,
+    "iosDynamicType": null,
+    "iosTabBarInactiveColor": "#A1A1A1",
+    "iosTabBarInactiveColorDark": "#818181"
   },
   "permissions": {
     "usesGeolocation": false,
@@ -625,6 +651,19 @@
   "services": {
     "oneSignalV5": {
       "active": false
+    }
+  },
+  "contextMenu": {
+    "linkActions": [
+      "copyLink",
+      "openExternal"
+    ],
+    "enabled": false
+  },
+  "allowZoom": null,
+  "security": {
+    "network": {
+      "allowInsecure": null
     }
   }
 }
