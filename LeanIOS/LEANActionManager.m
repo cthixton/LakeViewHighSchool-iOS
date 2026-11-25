@@ -7,7 +7,10 @@
 //
 
 #import "LEANActionManager.h"
+#import "LEANUtilities.h"
+#import "LEANNavigationController.h"
 #import "GonativeIO-Swift.h"
+@import MedianCoreKMP;
 
 @implementation LEANActionButtons
 
@@ -30,6 +33,7 @@
 @property NSMutableArray *actionsData;
 @property (readwrite, assign) NSString *currentSearchTemplateUrl;
 @property CustomMenu *menuView;
+@property MCKMPTopNavComponent *nav2TopNav;
 @end
 
 @implementation LEANActionManager
@@ -47,15 +51,21 @@
     if (!url) {
         return;
     }
-    
-    GoNativeAppConfig *appConfig = [GoNativeAppConfig sharedAppConfig];
+    if (MCKMPMutableConfig.shared.instance.isNativeNavigationV2) {
+        // nav2: buttons come from the resolved instance via loadNav2TopNav:
+        return;
+    }
+
     NSString *urlString = [url absoluteString];
-    
-    for (NSUInteger i = 0; i < appConfig.actionSelection.count; i++) {
-        ActionSelection *actionSelection = appConfig.actionSelection[i];
+
+    MCKMPActionConfig *actionConfig = MCKMPMutableConfig.shared.instance.configRoot.navigation.actionConfig;
+    NSArray<MCKMPActionSelectionRule *> *selectionRules = actionConfig.active ? actionConfig.actionSelection : @[];
+    for (NSUInteger i = 0; i < selectionRules.count; i++) {
+        MCKMPActionSelectionRule *actionSelection = selectionRules[i];
         @try {
-            if ([actionSelection.regex evaluateWithObject:urlString]) {
-                [self setMenuID:actionSelection.identifier];
+            NSPredicate *predicate = [NSPredicate predicateWithFormat:@"SELF MATCHES %@", actionSelection.regex];
+            if ([predicate evaluateWithObject:urlString]) {
+                [self setMenuID:actionSelection.id];
                 return;
             }
         }
@@ -76,25 +86,58 @@
     [self.wvc updateNavigationBarItemsAnimated:YES];
 }
 
+// nav2: store the resolved top bar component and refresh the buttons
+- (void)loadNav2TopNav:(MCKMPTopNavComponent *)topNav {
+    self.nav2TopNav = topNav;
+    [self.wvc updateNavigationBarItemsAnimated:YES];
+}
+
 - (LEANActionButtons *)configureNavBarButtonsAllowingLeftAction:(BOOL)allowLeftAction {
+    if (MCKMPMutableConfig.shared.instance.isNativeNavigationV2) {
+        // nav2: MenuBarItems from the resolved instance; allowLeftMenu puts the first
+        // item in the left slot when neither the hamburger nor a back button is there
+        NSMutableArray *entries = [NSMutableArray array];
+        if (self.nav2TopNav && self.nav2TopNav.active) {
+            for (MCKMPMenuBarItem *item in self.nav2TopNav.items) {
+                NSMutableDictionary *entry = [NSMutableDictionary dictionary];
+                entry[@"label"] = item.label;
+                if (item.url) entry[@"url"] = item.url;
+                if (item.icon) entry[@"icon"] = item.icon;
+                if (item.system) entry[@"system"] = item.system;
+                if (item.badge) entry[@"badge"] = item.badge;
+                [entries addObject:entry];
+            }
+        }
+        return [self buildButtonsFromActions:entries allowLeftAction:allowLeftAction allowLeftMenu:self.nav2TopNav.allowLeftMenu];
+    }
+
     if (!self.currentMenuID) {
         self.items = nil;
         self.currentSearchTemplateUrl = nil;
         return [[LEANActionButtons alloc] initWithLeftItems:@[] rightItems:@[]];
     }
-    
+
+    MCKMPActionMenu *actionGroup = nil;
+    for (MCKMPActionMenu *menuEntry in MCKMPMutableConfig.shared.instance.configRoot.navigation.actionConfig.actions) {
+        if ([menuEntry.id isEqualToString:self.currentMenuID]) {
+            actionGroup = menuEntry;
+            break;
+        }
+    }
+    NSData *actionItemsData = actionGroup ? [[actionGroup itemsJson] dataUsingEncoding:NSUTF8StringEncoding] : nil;
+    NSArray *actions = actionItemsData ? [NSJSONSerialization JSONObjectWithData:actionItemsData options:0 error:nil] : nil;
+    return [self buildButtonsFromActions:actions allowLeftAction:allowLeftAction allowLeftMenu:actionGroup.allowLeftMenu];
+}
+
+- (LEANActionButtons *)buildButtonsFromActions:(NSArray *)actions allowLeftAction:(BOOL)allowLeftAction allowLeftMenu:(BOOL)allowLeftMenu {
     self.items = [NSMutableArray array];
     self.buttons = [NSMutableArray array];
     self.actionsData = [NSMutableArray array];
-    
-    NSDictionary *actionGroup = [GoNativeAppConfig sharedAppConfig].actions[self.currentMenuID];
-    if (![actionGroup isKindOfClass:[NSDictionary class]] || ![actionGroup[@"items"] isKindOfClass:[NSArray class]]) {
+
+    if (![actions isKindOfClass:[NSArray class]]) {
         return [[LEANActionButtons alloc] initWithLeftItems:@[] rightItems:@[]];
     }
-    
-    NSArray *actions = actionGroup[@"items"];
-    BOOL allowLeftMenu = [actionGroup[@"allowLeftMenu"] boolValue];
-    
+
     NSUInteger maxVisibleItems = 1;
     if (UIDevice.currentDevice.userInterfaceIdiom == UIUserInterfaceIdiomPad) {
         maxVisibleItems = 4;
@@ -107,7 +150,7 @@
     if (actions.count > maxVisibleItems + 1) {
         NSMutableArray *visibleItems = [NSMutableArray arrayWithArray:[actions subarrayWithRange:NSMakeRange(0, maxVisibleItems)]];
         [visibleItems addObject: @{
-            @"label": @"Menu",
+            @"label": NSLocalizedString(@"button-menu", nil),
             @"icon": @"md mi-more-vert",
             @"submenu": [actions subarrayWithRange:NSMakeRange(maxVisibleItems, actions.count - maxVisibleItems)]
         }];
@@ -120,25 +163,26 @@
         NSString *icon = entry[@"icon"];
         NSString *url = entry[@"url"];
         NSArray *submenu = entry[@"submenu"];
+        NSString *badge = [LEANUtilities badgeTextForCount:entry[@"badge"]];
         
         [self.actionsData insertObject:@{ @"system": system ?: @"", @"url": url ?: @"" } atIndex:0];
         
         if ([system isKindOfClass:[NSString class]]) {
             if ([system isEqualToString:@"share"]) {
-                [self createButtonWithIcon:icon defaultIcon:@"md mi-ios-share" label:label url:url menu:submenu];
+                [self createButtonWithIcon:icon defaultIcon:@"md mi-ios-share" label:label url:url menu:submenu badge:badge];
                 continue;
             }
             if ([system isEqualToString:@"refresh"]) {
-                [self createButtonWithIcon:icon defaultIcon:@"fas fa-redo-alt" label:label url:url menu:submenu];
+                [self createButtonWithIcon:icon defaultIcon:@"fas fa-redo-alt" label:label url:url menu:submenu badge:badge];
                 continue;
             }
             if ([system isEqualToString:@"search"]) {
-                [self createButtonWithIcon:icon defaultIcon:@"fas fa-search" label:label url:url menu:submenu];
+                [self createButtonWithIcon:icon defaultIcon:@"fas fa-search" label:label url:url menu:submenu badge:badge];
                 continue;
             }
         }
         
-        [self createButtonWithIcon:icon defaultIcon:@"" label:label url:url menu:submenu];
+        [self createButtonWithIcon:icon defaultIcon:@"" label:label url:url menu:submenu badge:badge];
     }
     
     NSArray *leftItems = @[];
@@ -157,11 +201,13 @@
     UIButton *button = [UIButton buttonWithType:UIButtonTypeSystem];
     [button setImage:iconImage forState:UIControlStateNormal];
     [button setFrame:CGRectMake(0, 0, 30, 30)];
-    button.tintColor = [UIColor colorNamed:@"titleColor"];
+    LEANNavigationController *navController = (LEANNavigationController *)self.wvc.navigationController;
+    UIColor *runtimeTextColor = [navController isKindOfClass:[LEANNavigationController class]] ? navController.runtimeTextColor : nil;
+    button.tintColor = runtimeTextColor ?: [UIColor colorNamed:@"titleColor"];
     return button;
 }
 
-- (void)createButtonWithIcon:(NSString *)icon defaultIcon:(NSString *)defaultIcon label:(NSString *)label url:(NSString *)url menu:(NSArray *)menu {
+- (void)createButtonWithIcon:(NSString *)icon defaultIcon:(NSString *)defaultIcon label:(NSString *)label url:(NSString *)url menu:(NSArray *)menu badge:(NSString *)badge {
     if (defaultIcon && (![icon isKindOfClass:[NSString class]] || icon.length == 0)) {
         icon = defaultIcon;
     }
@@ -178,9 +224,38 @@
     
     UIBarButtonItem *buttonItem = [[UIBarButtonItem alloc] initWithCustomView:button];
     [buttonItem setAccessibilityLabel:label];
+    if (badge) {
+        // the glass bar draws custom subviews without their colors, so it gets the system badge
+        if (@available(iOS 26.0, *)) {
+            if ([LEANUtilities isGlassDesignEnabled]) {
+                buttonItem.badge = [UIBarButtonItemBadge badgeWithString:badge];
+            } else {
+                [self addBadge:badge toButton:button];
+            }
+        } else {
+            [self addBadge:badge toButton:button];
+        }
+    }
     
     [self.items insertObject:buttonItem atIndex:0];
     [self.buttons insertObject:button atIndex:0];
+}
+
+- (void)addBadge:(NSString *)text toButton:(UIButton *)button {
+    UILabel *badge = [[UILabel alloc] init];
+    badge.text = text;
+    badge.font = [UIFont systemFontOfSize:10 weight:UIFontWeightSemibold];
+    badge.textColor = [UIColor whiteColor];
+    badge.textAlignment = NSTextAlignmentCenter;
+    badge.backgroundColor = [UIColor systemRedColor];
+    badge.userInteractionEnabled = NO;
+    
+    CGFloat height = 16;
+    CGFloat width = MAX(height, [badge sizeThatFits:CGSizeZero].width + 8);
+    badge.frame = CGRectMake(CGRectGetWidth(button.bounds) - width / 2 - 2, -2, width, height);
+    badge.layer.cornerRadius = height / 2;
+    badge.layer.masksToBounds = YES;
+    [button addSubview:badge];
 }
 
 - (UIBarButtonItem *)createNavBarButtonWithLabel:(NSString *)label icon:(NSString *)icon target:(id)target action:(SEL)action {
@@ -193,7 +268,7 @@
 }
 
 - (CGFloat)sizeForIcon:(NSString *)iconName {
-    CGFloat size = 22;
+    CGFloat size = [LEANUtilities isGlassDesignEnabled] ? 18 : 20;
     if ([iconName hasPrefix:@"custom "]) {
         size = size * 1.05;
     } else if ([iconName hasPrefix:@"md "]) {

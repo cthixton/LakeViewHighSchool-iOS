@@ -12,7 +12,7 @@ function addCommandCallback(command, params, persistCallback) {
         return new Promise(function(resolve, reject) {
             // declare a temporary function
             window[tempFunctionName] = function(data) {
-                if (typeof data?.error === 'string') {
+                if (data?.error) {
                     reject(data.error);
                 } else {
                     resolve(data);
@@ -138,6 +138,12 @@ median.webview = {
     },
     reload: function () {
         addCommand("median://webview/reload");
+    },
+    getZoom: function () {
+        return addCommandCallback("median://webview/getZoom");
+    },
+    setZoom: function (zoom) {
+        return addCommandCallback("median://webview/setZoom", { zoom });
     }
 };
 
@@ -187,6 +193,71 @@ median.navigationTitles = {
     },
     revert: function(){
         addCommand("median://navigationTitles/set?persist=true");
+    }
+};
+
+median.navigation = {
+    setTitleImage: function(params){
+        if (params && typeof Blob !== 'undefined' && params.image instanceof Blob) {
+            return new Promise(function(resolve, reject) {
+                var reader = new FileReader();
+                reader.onload = function() {
+                    var p = Object.assign({}, params, {image: reader.result});
+                    Promise.resolve(addCommandCallback("median://navigation/setTitleImage", p)).then(resolve, reject);
+                };
+                reader.onerror = function() { reject(reader.error); };
+                reader.readAsDataURL(params.image);
+            });
+        }
+        return addCommandCallback("median://navigation/setTitleImage", params);
+    },
+    resetTitleImage: function(params){
+        return addCommandCallback("median://navigation/resetTitleImage", params);
+    },
+    setInstances: function(params){
+        return addCommandCallback("median://navigation/setInstances", params);
+    },
+    setInstance: function(params){
+        return addCommandCallback("median://navigation/setInstance", params);
+    },
+    resetInstances: function(params){
+        return addCommandCallback("median://navigation/resetInstances", params);
+    },
+    getInstance: function(params){
+        return addCommandCallback("median://navigation/getInstance", params);
+    },
+    getInstances: function(params){
+        return addCommandCallback("median://navigation/getInstances", params);
+    },
+    setTopItems: function(params){
+        return addCommandCallback("median://navigation/setTopItems", params);
+    },
+    getTopItems: function(params){
+        return addCommandCallback("median://navigation/getTopItems", params);
+    },
+    updateTopItem: function(params){
+        return addCommandCallback("median://navigation/updateTopItem", params);
+    },
+    resetTopItems: function(params){
+        return addCommandCallback("median://navigation/resetTopItems", params);
+    },
+    setTopNavBarColor: function(params){
+        return addCommandCallback("median://navigation/setTopNavBarColor", params);
+    },
+    resetTopNavBarColor: function(params){
+        return addCommandCallback("median://navigation/resetTopNavBarColor", params);
+    },
+    setBottomItems: function(params){
+        return addCommandCallback("median://navigation/setBottomItems", params);
+    },
+    getBottomItems: function(params){
+        return addCommandCallback("median://navigation/getBottomItems", params);
+    },
+    updateBottomItem: function(params){
+        return addCommandCallback("median://navigation/updateBottomItem", params);
+    },
+    resetBottomItems: function(params){
+        return addCommandCallback("median://navigation/resetBottomItems", params);
     }
 };
 
@@ -379,6 +450,19 @@ function median_match_statusbar_to_body_background_color() {
     else{
         median.statusbar.set({'style': 'light', 'color': hex});
     }
+}
+
+function median_get_body_background_color() {
+    let rgb = window.getComputedStyle(document.body, null).getPropertyValue('background-color');
+    if (!rgb || rgb === 'transparent') return null;
+    let parts = rgb.match(/[\d.]+/g);
+    if (!parts || parts.length < 3) return null;
+    let a = parts.length === 4 ? parseFloat(parts[3]) : 1;
+    if (a === 0) return null;
+    let r = parseFloat(parts[0]) * a / 255;
+    let g = parseFloat(parts[1]) * a / 255;
+    let b = parseFloat(parts[2]) * a / 255;
+    return [r, g, b];
 }
 
 //////////////////////////////////////

@@ -11,5 +11,7 @@
 
 @interface LEANNavigationController : UINavigationController
 @property BOOL sidebarEnabled;
+@property (nonatomic) UIColor *runtimeBarColor; // overrides the configured bar background when set
+@property (nonatomic) UIColor *runtimeTextColor; // overrides the configured bar foreground when set
 - (void)panGestureRecognized:(UIPanGestureRecognizer *)sender;
 @end

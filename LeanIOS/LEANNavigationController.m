@@ -9,8 +9,11 @@
 #import "LEANNavigationController.h"
 #import "LEANWebViewController.h"
 #import "LEANRootViewController.h"
+#import "LEANUtilities.h"
+@import MedianCoreKMP;
 
 @interface LEANNavigationController () <UINavigationControllerDelegate>
+@property BOOL hasRuntimeBarAppearance;
 @end
 
 @implementation LEANNavigationController
@@ -19,11 +22,11 @@
 {
     [super viewDidLoad];
     
-    GoNativeAppConfig *appConfig = [GoNativeAppConfig sharedAppConfig];
-
-    // recognize swipe from left edge
-    if (appConfig.showNavigationMenu) {
-        self.sidebarEnabled = YES;
+    // recognize swipe from left edge (nav2 toggles sidebarEnabled per resolved instance)
+    if (MCKMPMutableConfig.shared.instance.showNavigationMenu || MCKMPMutableConfig.shared.instance.isNativeNavigationV2) {
+        // D1: under nav2, stay disabled until the first applyNav2ForUrl: resolves an
+        // active sidebar — an early edge-swipe would show the stale V1 menu otherwise
+        self.sidebarEnabled = !MCKMPMutableConfig.shared.instance.isNativeNavigationV2;
         UIScreenEdgePanGestureRecognizer *r = [[UIScreenEdgePanGestureRecognizer alloc] initWithTarget:self action:@selector(panGestureRecognized:)];
         if ([UIView userInterfaceLayoutDirectionForSemanticContentAttribute:self.view.semanticContentAttribute] == UIUserInterfaceLayoutDirectionRightToLeft) {
             r.edges = UIRectEdgeRight;
@@ -40,10 +43,8 @@
 
 -(void)viewDidLayoutSubviews
 {
-    GoNativeAppConfig *appConfig = [GoNativeAppConfig sharedAppConfig];
-    
     // theme and colors
-    if ([appConfig.iosTheme isEqualToString:@"dark"]) {
+    if ([MCKMPMutableConfig.shared.instance.configRoot.styling.iosTheme isEqualToString:@"dark"]) {
         self.navigationBar.barStyle = UIBarStyleBlack;
         self.view.backgroundColor = [UIColor blackColor];
     } else {
@@ -59,23 +60,53 @@
             self.view.backgroundColor = [UIColor whiteColor];
         }
     }
+    
+    [self applyBarAppearance];
+    
+    [super viewDidLayoutSubviews];
+}
 
-    UIColor *titleColor = [UIColor colorNamed:@"titleColor"];
-    UIColor *navBarTintColor = [UIColor colorNamed:@"navigationBarTintColor"];
+- (void)setRuntimeBarColor:(UIColor *)runtimeBarColor
+{
+    if (runtimeBarColor == _runtimeBarColor || [runtimeBarColor isEqual:_runtimeBarColor]) return;
+    _runtimeBarColor = runtimeBarColor;
+    [self applyBarAppearance];
+}
+
+- (void)setRuntimeTextColor:(UIColor *)runtimeTextColor
+{
+    if (runtimeTextColor == _runtimeTextColor || [runtimeTextColor isEqual:_runtimeTextColor]) return;
+    _runtimeTextColor = runtimeTextColor;
+    [self applyBarAppearance];
+}
+
+- (void)applyBarAppearance
+{
+    UIColor *titleColor = self.runtimeTextColor ?: [UIColor colorNamed:@"titleColor"];
+    // back button; nil inherits the app tint
+    self.navigationBar.tintColor = self.runtimeTextColor;
+    UIColor *navBarTintColor = self.runtimeBarColor ?: [UIColor colorNamed:@"navigationBarTintColor"];
     NSDictionary *titleTextAttributes = @{NSForegroundColorAttributeName: titleColor};
     self.navigationBar.titleTextAttributes = titleTextAttributes;
     self.navigationBar.barTintColor = navBarTintColor;
-    
-    if (@available(iOS 13.0, *)) {
+
+    BOOL transparentBar = [LEANUtilities isGlassDesignEnabled] && MCKMPMutableConfig.shared.instance.configRoot.styling.iosTransparentNavBar;
+    if (!transparentBar || self.runtimeBarColor) {
         UINavigationBarAppearance *appearance = [[UINavigationBarAppearance alloc] init];
         [appearance configureWithOpaqueBackground];
         [appearance setBackgroundColor:navBarTintColor];
         [appearance setTitleTextAttributes:titleTextAttributes];
         [self.navigationBar setStandardAppearance:appearance];
         [self.navigationBar setScrollEdgeAppearance:appearance];
+        [self.navigationBar setCompactAppearance:appearance];
+        self.hasRuntimeBarAppearance = transparentBar;
+    } else if (self.hasRuntimeBarAppearance) {
+        // back to the system appearance of the transparent bar
+        [self.navigationBar setStandardAppearance:[[UINavigationBarAppearance alloc] init]];
+        [self.navigationBar setScrollEdgeAppearance:nil];
+        [self.navigationBar setCompactAppearance:nil];
+        self.hasRuntimeBarAppearance = NO;
     }
-    
-    [super viewDidLayoutSubviews];
 }
 
 - (UIViewController *)childViewControllerForStatusBarStyle {
@@ -91,7 +122,7 @@
 #pragma mark - UINavigationControllerDelegate
 - (void)navigationController:(UINavigationController *)navigationController didShowViewController:(UIViewController *)viewController animated:(BOOL)animated
 {
-    if ([viewController isKindOfClass:[LEANWebViewController class]] && [GoNativeAppConfig sharedAppConfig].showToolbar) {
+    if ([viewController isKindOfClass:[LEANWebViewController class]] && MCKMPMutableConfig.shared.instance.configRoot.styling.showToolbar) {
         [navigationController setToolbarHidden:NO animated:YES];
     }
     else {
@@ -103,9 +134,18 @@
 
 #pragma mark - Gesture recognizer
 
+- (UIViewController *)rootWebViewController
+{
+    for (UIViewController *vc in self.viewControllers) {
+        if ([vc isKindOfClass:[LEANWebViewController class]]) return vc;
+    }
+    return nil;
+}
+
 - (void)panGestureRecognized:(UIScreenEdgePanGestureRecognizer *)sender
 {
-    if (self.sidebarEnabled) {
+    // the sidebar belongs to the root screen; pushed screens swipe back instead
+    if (self.sidebarEnabled && self.topViewController == [self rootWebViewController]) {
         [self.frostedViewController panGestureRecognized:sender];
     }
 }

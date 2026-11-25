@@ -21,13 +21,15 @@
 +(NSString *)stripHTML:(NSString*)x replaceWith:(NSString*) replacement;
 + (UIColor *)colorFromHexString:(NSString *)hexString;
 +(UIColor*)colorWithAlphaFromHexString:(NSString*)hexString;
++(NSString*)badgeTextForCount:(NSNumber*)count;
 + (void)overrideGeolocation:(UIView*)webview;
 + (void)matchStatusBarToBodyBackgroundColor:(WKWebView *)webview enabled:(BOOL)enabled;
 +(NSString*)jsWrapString:(NSString*)string;
 +(NSString*)capitalizeWords:(NSString*)string;
 +(NSString*)getLaunchImageName;
 +(void)configureWebView:(UIView*)webview;
-+ (void)configureViewportOfWebView:(WKWebView *)webview;
++(void)getBodyBackgroundColor:(WKWebView *)webview completion:(void (^)(UIColor *color))completion;
++(void)applyFontScalingForContentSize:(NSString *)contentSizeCategory toWebView:(WKWebView *)webView asUserScript:(BOOL)asUserScript;
 + (WKProcessPool *)wkProcessPool;
 +(NSArray<NSPredicate*>*)createRegexArrayFromStrings:(id)input;
 +(BOOL)string:(NSString*)string matchesAnyRegex:(NSArray<NSPredicate*>*)regexes;
@@ -36,4 +38,6 @@
 +(BOOL)checkNativeBridgeUrl:(NSString*)url;
 +(BOOL)cookie:(NSHTTPCookie*)cookie matchesUrl:(NSURL*)url;
 + (void)downloadUrl:(NSURL *)url filename:(NSString *)filename directory:(NSURL *)directory completion:(void (^)(NSURL *fileUrl))completion;
++ (BOOL)isOnePixelImage:(NSURL *)url;
++ (BOOL)isGlassDesignEnabled;
 @end

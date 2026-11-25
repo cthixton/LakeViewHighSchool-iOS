@@ -50,6 +50,7 @@
       "menus": [
         {
           "active": false,
+          "name": "default",
           "items": [
             {
               "url": "javascript:;",
@@ -356,66 +357,65 @@
               "label": "",
               "subLinks": []
             }
-          ],
-          "name": "default"
+          ]
         }
       ]
     },
     "regexInternalExternal": {
       "rules": [
         {
+          "regex": "^(?!https?://).*",
           "mode": "external",
           "label": "Non-web links",
-          "pagesToTrigger": "custom",
-          "regex": "^(?!https?://).*"
+          "pagesToTrigger": "custom"
         },
         {
+          "regex": "https?://([-\\w]+\\.)*facebook\\.com.*",
           "mode": "appbrowser",
           "label": "Facebook",
-          "pagesToTrigger": "custom",
-          "regex": "https?://([-\\w]+\\.)*facebook\\.com.*"
+          "pagesToTrigger": "custom"
         },
         {
+          "regex": "https?://([-\\w]+\\.)*twitter\\.com/.*",
           "mode": "appbrowser",
           "label": "Twitter",
-          "pagesToTrigger": "custom",
-          "regex": "https?://([-\\w]+\\.)*twitter\\.com/.*"
+          "pagesToTrigger": "custom"
         },
         {
+          "regex": "https?://([-\\w]+\\.)*instagram\\.com/.*",
           "mode": "appbrowser",
           "label": "Instagram",
-          "pagesToTrigger": "custom",
-          "regex": "https?://([-\\w]+\\.)*instagram\\.com/.*"
+          "pagesToTrigger": "custom"
         },
         {
+          "regex": "https?://maps\\.google\\.com.*",
           "mode": "appbrowser",
           "label": "Google Maps",
-          "pagesToTrigger": "custom",
-          "regex": "https?://maps\\.google\\.com.*"
+          "pagesToTrigger": "custom"
         },
         {
+          "regex": "https?://([-\\w]+\\.)*google\\.com/maps/search/.*",
           "mode": "appbrowser",
           "label": "Google Maps Search",
-          "pagesToTrigger": "custom",
-          "regex": "https?://([-\\w]+\\.)*google\\.com/maps/search/.*"
+          "pagesToTrigger": "custom"
         },
         {
+          "regex": "https?://([-\\w]+\\.)*linkedin\\.com/.*",
           "mode": "appbrowser",
           "label": "LinkedIn",
-          "pagesToTrigger": "custom",
-          "regex": "https?://([-\\w]+\\.)*linkedin\\.com/.*"
+          "pagesToTrigger": "custom"
         },
         {
+          "regex": "https?:\\/\\/([-\\w]+\\.)*lakeviewhs.com(\\/.*)?$",
           "mode": "internal",
           "label": "All pages on my domain",
-          "pagesToTrigger": "domain",
-          "regex": "https?:\\/\\/([-\\w]+\\.)*lakeviewhs.com(\\/.*)?$"
+          "pagesToTrigger": "domain"
         },
         {
+          "regex": ".*",
           "mode": "appbrowser",
           "label": "All Other Links",
-          "pagesToTrigger": "all",
-          "regex": ".*"
+          "pagesToTrigger": "all"
         }
       ],
       "active": true
@@ -423,8 +423,8 @@
     "androidPullToRefresh": false,
     "iosPullToRefresh": true,
     "navigationTitles": {
-      "titles": [],
-      "active": true
+      "active": true,
+      "titles": []
     },
     "ignorePageFinishedRegexes": [],
     "actionConfig": {
@@ -436,11 +436,12 @@
     "iosShowRefreshButton": false,
     "deepLinkDomains": {
       "domains": [],
-      "enableAndroidApplinks": false
+      "enableAndroidApplinks": false,
+      "webCredentialsDomains": []
     },
     "navigationLevels": {
-      "levels": [],
-      "active": true
+      "active": true,
+      "levels": []
     },
     "toolbarNavigation": {
       "enabled": false,
@@ -500,7 +501,512 @@
       "numWindows": 5,
       "autoClose": false
     },
-    "swipeGestures": null
+    "swipeGestures": null,
+    "migrationWarnings": [
+      "Sidebar: login-aware menu selection (menuSelectionConfig) is not supported by Native Navigation V2 and was not migrated — use the median.sidebar JavaScript Bridge API to switch menus at runtime."
+    ],
+    "linkBehavior": {
+      "active": true,
+      "rules": [
+        {
+          "routes": "*:",
+          "mode": "external",
+          "label": "Non-web links",
+          "pagesToTrigger": "custom"
+        },
+        {
+          "routes": "**.facebook.com/**",
+          "mode": "appbrowser",
+          "label": "Facebook",
+          "pagesToTrigger": "custom"
+        },
+        {
+          "routes": "**.twitter.com/**",
+          "mode": "appbrowser",
+          "label": "Twitter",
+          "pagesToTrigger": "custom"
+        },
+        {
+          "routes": "**.instagram.com/**",
+          "mode": "appbrowser",
+          "label": "Instagram",
+          "pagesToTrigger": "custom"
+        },
+        {
+          "routes": "maps.google.com/**",
+          "mode": "appbrowser",
+          "label": "Google Maps",
+          "pagesToTrigger": "custom"
+        },
+        {
+          "routes": "**.google.com/maps/search/**",
+          "mode": "appbrowser",
+          "label": "Google Maps Search",
+          "pagesToTrigger": "custom"
+        },
+        {
+          "routes": "**.linkedin.com/**",
+          "mode": "appbrowser",
+          "label": "LinkedIn",
+          "pagesToTrigger": "custom"
+        },
+        {
+          "routes": "**.lakeviewhs.com/**",
+          "mode": "internal",
+          "label": "All pages on my domain",
+          "pagesToTrigger": "domain"
+        },
+        {
+          "routes": "**",
+          "mode": "appbrowser",
+          "label": "All Other Links",
+          "pagesToTrigger": "all"
+        }
+      ]
+    },
+    "linkBehaviorMigrationWarnings": [],
+    "newWindowRules": {
+      "rules": [],
+      "active": true
+    },
+    "defaultStyles": {
+      "topNavigationBar": {
+        "styling": {
+          "ios": {
+            "defaultDisplay": "text",
+            "imageType": "appIcon",
+            "newImage": "assets/defaults/app-icon-placeholder.png",
+            "newImageDark": "assets/defaults/app-icon-placeholder.png",
+            "textColor": "#0E0D08",
+            "textColorDark": "#ffffff",
+            "tintColor": "#f8f8f8",
+            "tintColorDark": "#202020",
+            "hideOnScroll": false
+          },
+          "android": {
+            "backgroundColor": "#FFFFFF",
+            "backgroundColorDark": "#333333",
+            "defaultDisplay": "text",
+            "imageType": "appIcon",
+            "newImage": "assets/defaults/app-icon-placeholder.png",
+            "newImageDark": "assets/defaults/app-icon-placeholder.png",
+            "textColor": "#1A100B",
+            "textColorDark": "#FFFFFF",
+            "hideOnScroll": false
+          }
+        },
+        "autoNewWindows": {
+          "active": true,
+          "items": []
+        }
+      },
+      "sidebarNavigationBar": {
+        "styling": {
+          "ios": {
+            "backgroundColor": "#f8f8f8",
+            "backgroundColorDark": "#202020",
+            "sidebarFont": "Default",
+            "sidebarImage": "assets/defaults/logo1.png",
+            "sidebarImageDark": "assets/defaults/logo1.png",
+            "textColor": "#0E0D08",
+            "textColorDark": "#ffffff",
+            "type": "appIcon"
+          },
+          "android": {
+            "showAppName": true,
+            "showLogo": true,
+            "backgroundColor": "#FFFFFF",
+            "backgroundColorDark": "#333333",
+            "foregroundColor": "#1A100B",
+            "foregroundColorDark": "#FFFFFF",
+            "separatorColor": "#CCCCCC",
+            "separatorColorDark": "#666666",
+            "highlightColor": "#1A100B",
+            "highlightColorDark": "#FFFFFF"
+          }
+        }
+      },
+      "bottomTabBar": {
+        "styling": {
+          "android": {
+            "backgroundColor": "#FFFFFF",
+            "backgroundColorDark": "#333333",
+            "textColor": "#949494",
+            "textColorDark": "#FFFFFF",
+            "indicatorColor": "#1A100B",
+            "indicatorColorDark": "#666666",
+            "hideOnScroll": false
+          },
+          "ios": {
+            "tintColor": "#f8f8f8",
+            "tintColorDark": "#000000",
+            "inactiveColor": "#A1A1A1",
+            "inactiveColorDark": "#818181",
+            "hideOnScroll": false
+          }
+        }
+      },
+      "contextualNavToolbar": {
+        "styling": {
+          "backgroundColor": "#ffffff",
+          "backgroundColorDark": "#333333"
+        }
+      }
+    },
+    "instances": [
+      {
+        "id": "default",
+        "name": "Default",
+        "visibleIn": "**",
+        "custom": false,
+        "components": {
+          "topNavigationBar": {
+            "active": false,
+            "items": [],
+            "dynamicTitle": {
+              "customTitle": true,
+              "showImage": false,
+              "title": "",
+              "titles": []
+            },
+            "allowLeftMenu": false
+          },
+          "sidebarNavigationBar": {
+            "active": false,
+            "items": [
+              {
+                "url": "javascript:;",
+                "label": "About lake view",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=530315&type=d",
+                "label": "Principal's message",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=530331&type=d",
+                "label": "Mission",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=542239&type=d",
+                "label": "History",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/staff/",
+                "label": "Staff directory",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/classes/",
+                "label": "Classes / homework",
+                "subLinks": []
+              },
+              {
+                "url": "https://sites.google.com/cps.edu/wildcatden/",
+                "label": "Staff resources",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=530354&type=d",
+                "label": "Enroll",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/?type=d&uREC_ID=530362&pREC_ID=1014448",
+                "label": "Student shadowing",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=542773&type=d",
+                "label": "Withdrawal",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=530360&type=d",
+                "label": "Incoming freshmen",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=533159&type=d",
+                "label": "Local school council",
+                "subLinks": []
+              },
+              {
+                "url": "https://folvhs.org/",
+                "label": "Friends of lake view",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=533109&type=d",
+                "label": "Parent advisory council",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=533164&type=d",
+                "label": "Parent resources",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=533168&type=d",
+                "label": "Partners",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/?type=d&uREC_ID=530612&pREC_ID=1023299",
+                "label": "Volunteer",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=533169&type=d",
+                "label": "Alumni",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=566289&type=d",
+                "label": "Attendance",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/departments/?show=ATH",
+                "label": "Athletics",
+                "subLinks": []
+              },
+              {
+                "url": "https://www.cpsathletics.org/public/genie/1365/school/297/",
+                "label": "Athletics schedule",
+                "subLinks": []
+              },
+              {
+                "url": "https://pro-amteamsports.chipply.com/lakeviewhs/",
+                "label": "Athletics store",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/departments/clubs.jsp",
+                "label": "Clubs and activities",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/bell_schedules/",
+                "label": "Bell schedules",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=533187&type=d&termREC_ID=&pREC_ID=1023308",
+                "label": "Counseling",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=533187&type=d&termREC_ID=&pREC_ID=1100277",
+                "label": "Behavioral health team",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=533187&type=d&termREC_ID=&pREC_ID=1100315",
+                "label": "College and career",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=533187&type=d&termREC_ID=&pREC_ID=1023316",
+                "label": "Freshman year",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=533187&type=d&termREC_ID=&pREC_ID=1023318",
+                "label": "Sophomore year",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=533187&type=d&termREC_ID=&pREC_ID=1023319",
+                "label": "Junior year",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=533187&type=d&termREC_ID=&pREC_ID=1023320",
+                "label": "Senior year",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewcps.enschool.org/apps/pages/index.jsp?uREC_ID=533187&type=d&termREC_ID=&pREC_ID=1100313",
+                "label": "Enrichment",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=533187&type=d&termREC_ID=&pREC_ID=1103362",
+                "label": "Family resources",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=533187&type=d&termREC_ID=&pREC_ID=1023309",
+                "label": "Self care",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=533187&type=d&termREC_ID=&pREC_ID=1103189",
+                "label": "Senior postsecondary tasks",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=533187&type=d&termREC_ID=&pREC_ID=1100314",
+                "label": "Temporary living situations (stls)",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=533187&type=d&termREC_ID=&pREC_ID=1103204",
+                "label": "Transfer process",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=533187&type=d&termREC_ID=&pREC_ID=1103207",
+                "label": "Work permits",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=533187&type=d&termREC_ID=&pREC_ID=staff",
+                "label": "Contact your counselor",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=533187&type=d&termREC_ID=&pREC_ID=links",
+                "label": "School counseling internships",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=530365&type=d",
+                "label": "College readiness",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=533149&type=d",
+                "label": "Jrotc",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=533170&type=d",
+                "label": "Student life",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=530368&type=d",
+                "label": "Student support",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=541625&type=d",
+                "label": "Art",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=533163&type=d",
+                "label": "Bilingual advisory committee",
+                "subLinks": []
+              },
+              {
+                "url": "https://docs.google.com/document/d/1D5WEWGcdk9a5WSLiOw6kHfvVz9wkzSe6ok8TAzeXYSU/edit?usp=sharing",
+                "label": "Course catalog",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=541619&type=d",
+                "label": "English",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=541620&type=d",
+                "label": "Music",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=541621&type=d",
+                "label": "Physical education",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=533147&type=d",
+                "label": "Social studies",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=530364&type=d",
+                "label": "Stem learning",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=533137&type=d",
+                "label": "Wildcat writing center",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=541622&type=d",
+                "label": "World languages",
+                "subLinks": []
+              },
+              {
+                "url": "https://www.eriefamilyhealth.org/locations/lake-view/",
+                "label": "Erie health center",
+                "subLinks": []
+              },
+              {
+                "url": "https://mylvhs.supportsystem.com/",
+                "label": "Ticketing system",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/links/",
+                "label": "Important links",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=533171&type=d",
+                "label": "Fees, forms, & transcripts",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/album/",
+                "label": "Lvhs branding",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/apps/pages/index.jsp?uREC_ID=533172&type=d",
+                "label": "Privacy policy",
+                "subLinks": []
+              },
+              {
+                "url": "https://lakeviewhs.com/",
+                "label": "",
+                "subLinks": []
+              }
+            ]
+          },
+          "bottomTabBar": {
+            "active": false,
+            "items": []
+          },
+          "contextualNavToolbar": {
+            "active": false,
+            "items": [
+              {
+                "system": "back",
+                "visibility": "backButtonActive",
+                "titleType": "defaultText"
+              },
+              {
+                "system": "forward",
+                "enabled": false,
+                "titleType": "defaultText"
+              },
+              {
+                "system": "refresh",
+                "enabled": false
+              }
+            ]
+          }
+        }
+      }
+    ]
   },
   "styling": {
     "transitionInteractiveDelayMax": 0.2,
@@ -523,8 +1029,6 @@
     "iosNavigationBarTintColorDark": "#202020",
     "iosTabBarTintColor": "#f8f8f8",
     "iosTabBarTintColorDark": "#000000",
-    "icon": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/app_icon_ios_1713648970432.png",
-    "iosHeaderImage": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/app_icon_ios_1713648970432.png",
     "showActionBar": false,
     "showNavigationBar": false,
     "iosSidebarFont": "Default",
@@ -569,13 +1073,11 @@
     "androidSwipeNavigationActiveColorDark": "#FFFFFF",
     "androidSwipeNavigationInactiveColorDark": "#666666",
     "androidWebviewTextZoom": null,
-    "iosIcon": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/app_icon_ios_1713648970432.png",
     "customIcons": {},
     "iosStatusBarStyle": "auto",
     "iosEnableOverlayInStatusBar": false,
     "androidStatusBarStyle": "auto",
     "androidEnableOverlayInStatusBar": false,
-    "androidIcon": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/app_icon_ios_1713648970432.png",
     "iosActivityIndicatorColor": "#808080",
     "iosActivityIndicatorColorDark": "#808080",
     "androidActivityIndicatorColor": "#808080",
@@ -584,37 +1086,24 @@
     "navigationTitleImageLocationDark": "assets/defaults/app-icon-placeholder.png",
     "androidHeaderImage": "assets/defaults/app-icon-placeholder.png",
     "androidHeaderImageDark": "assets/defaults/app-icon-placeholder.png",
-    "iosHeaderImageDark": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/app_icon_ios_1713648970432.png",
     "splashScreen": {
       "ios": {
         "backgroundColor": "#FFFFFF",
         "backgroundColorDark": "#0E0D08",
-        "backgroundImage": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648977685_y66kg62puhqme_FFFFFF_1_2x2.png",
-        "backgroundImageDark": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648977705_t8uz285cp59am_0E0D08_1_2x2.png",
-        "centerImage": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/app_icon_ios_1713648970432.png",
-        "centerImageDark": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/app_icon_ios_1713648970432.png",
         "animationLoop": "once",
         "animation": null,
         "animationDark": null,
         "animationFrame": null,
         "animationFrameDark": null,
-        "animated": false
+        "animated": false,
+        "centerImage": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/app_icon_ios.png",
+        "centerImageDark": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/app_icon_ios.png",
+        "backgroundImage": "https://gonativeio.s3.amazonaws.com/app_files/ynmzyq/1795497028904_8tubnn32bt91w_FFFFFF_1_2x2.png",
+        "backgroundImageDark": "https://gonativeio.s3.amazonaws.com/app_files/ynmzyq/1795497028915_amtff0w0evequ_0E0D08_1_2x2.png"
       },
       "android": {
-        "launchImages": {
-          "mdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648977961_zncxjvhdn4g9r_180x180.png",
-          "hdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648977974_ryaqx2zqeprjp_270x270.png",
-          "xhdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648977988_8vbact4hq3v06_360x360.png",
-          "xxhdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648978011_w68w1jku8d5wu_540x540.png",
-          "xxxhdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648978045_0qk22vhg1mkxy_720x720.png"
-        },
-        "launchImagesDark": {
-          "mdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648978072_3085kdxxa6d30_180x180.png",
-          "hdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648978085_cbd0a7huaezm2_270x270.png",
-          "xhdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648978104_ur8pkv0hw81wp_360x360.png",
-          "xxhdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648978147_x8vctrn0da1cm_540x540.png",
-          "xxxhdpi": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/1713648978168_3er8hrrg7wtqy_720x720.png"
-        },
+        "launchImages": {},
+        "launchImagesDark": {},
         "backgroundColor": "#FFFFFF",
         "backgroundColorDark": "#1A100B",
         "showSplash": true,
@@ -632,7 +1121,17 @@
     "pinchToZoom": null,
     "iosDynamicType": null,
     "iosTabBarInactiveColor": "#A1A1A1",
-    "iosTabBarInactiveColorDark": "#818181"
+    "iosTabBarInactiveColorDark": "#818181",
+    "androidHideNavBarOnScroll": false,
+    "androidHideTabBarOnScroll": false,
+    "iosGlassDesign": false,
+    "iosHideNavBarOnScroll": false,
+    "iosHideTabBarOnScroll": false,
+    "iosTransparentNavBar": true,
+    "icon": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/app_icon_ios.png",
+    "iosIcon": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/app_icon_ios.png",
+    "androidIcon": "https://s3.amazonaws.com/gonativeio/app_files/ynmzyq/app_icon_ios.png",
+    "initialZoom": null
   },
   "permissions": {
     "usesGeolocation": false,
@@ -643,7 +1142,8 @@
     "iosCameraUsageDescription": "",
     "iosMicrophoneUsageDescription": "",
     "iOSATTUserTrackingDescription": "",
-    "iOSRequestATTConsentOnLoad": false
+    "iOSRequestATTConsentOnLoad": false,
+    "iosPhotoLibraryUsageDescription": ""
   },
   "developmentTools": {
     "enableWebConsoleLogs": false
